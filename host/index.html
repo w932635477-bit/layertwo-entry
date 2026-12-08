@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LayerTwo · DV 模拟面试</title>
+<meta name="description" content="LayerTwo DV 模拟面试间入口。请提前确认耳机和麦克风。">
+<style>
+  :root{--bg:#f5f5f7;--ink:#1d1d1f;--muted:#6e6e73;--line:rgba(0,0,0,.08);--blue:#0071e3}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(700px 360px at 80% 0%,#e8f1ff,transparent 70%),var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC",sans-serif;display:grid;place-items:center;padding:24px}
+  main{width:min(520px,100%);background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:26px;padding:34px 30px 26px;box-shadow:0 20px 60px rgba(0,0,0,.08)}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px;margin-bottom:42px}
+  .mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#1d1d1f;color:#fff;font-size:11px}
+  .brand span{color:var(--muted);font-weight:500;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  .eyebrow{margin:0 0 8px;color:var(--muted);font-size:12px;letter-spacing:.08em}
+  h1{margin:0;font-size:clamp(30px,8vw,40px);letter-spacing:-.045em;line-height:1.1}
+  .lead{margin:14px 0 24px;color:var(--muted);font-size:15px;line-height:1.6}
+  .meta{display:flex;gap:14px;padding:13px 0;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+  .btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--blue);color:#fff;text-decoration:none;font-weight:650;font-size:16px;margin-top:10px}
+  .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+  .note{margin:18px 0 0;color:#86868b;font-size:11px;line-height:1.6}
+  .error{color:#b42318;font-size:13px;margin:14px 0 0}
+  .mono{font-family:"SFMono-Regular",Menlo,monospace;font-size:10px;color:#86868b;margin-top:26px}
+</style>
+</head>
+<body>
+<main>
+  <div class="brand"><span class="mark">L2</span> LayerTwo <span>DV Interview</span></div>
+  <p class="eyebrow">面试官入口</p>
+  <h1>面试官工作台</h1>
+  <p class="lead">请找一个安静的地方，戴上耳机，确认麦克风可用后进入。</p>
+  <div class="meta"><span>真人语音面试</span><span>约 30 分钟</span></div>
+  <a class="btn" id="enter" href="#" aria-disabled="true">正在读取面试入口…</a>
+  <p class="error" id="error" hidden></p>
+  <p class="note">微信内打开时，请允许麦克风权限。面试期间不要锁屏或切换到其他应用。</p>
+  <div class="mono">LayerTwo · DV 面试</div>
+</main>
+<script>
+const GIST='https://gist.githubusercontent.com/w932635477-bit/45cf3aa93db6162e8175aa93dcb1e66c/raw/entry.json';
+(async()=>{
+  const btn=document.getElementById('enter'), err=document.getElementById('error');
+  try{
+    const res=await fetch(GIST+'?ts='+Date.now(),{cache:'no-store'});
+    if(!res.ok) throw new Error('入口读取失败');
+    const data=await res.json();
+    if(!data.host) throw new Error('这场面试还没有发布入口，请联系 LayerTwo。');
+    btn.href=data.host; btn.textContent='进入面试官工作台 →'; btn.removeAttribute('aria-disabled');
+  }catch(e){err.hidden=false;err.textContent=e.message||'入口暂时不可用';btn.textContent='入口暂时不可用'}
+})();
+</script>
+</body>
+</html>
